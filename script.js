@@ -40,10 +40,10 @@ async function processChunked(data, outputElement) {
     copyBtn.style.display = "inline-block";
     copyBtn.onclick = function () {
         navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => {
-            alert('Copied!');
+            alert('복사했습니다.');
         }).catch((error) => {
-            console.error('Failed to copy: ', error);
-            alert('Failed to copy EXIF data.');
+            console.error('복사 실패:', error);
+            alert('EXIF 데이터 복사에 실패했습니다.');
         });
     };
 }
@@ -55,13 +55,13 @@ document.getElementById("imageInput").addEventListener("change", function (e) {
     const file = e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-        document.getElementById("output").textContent = "Please select an image file.";
+        document.getElementById("output").textContent = "이미지 파일을 선택해 주세요.";
         return;
     }
     const img = document.getElementById("preview");
     const output = document.getElementById("output");
-    output.textContent = "Analyzing...";
-    alert("이미지 분석이 시작됩니다.\n큰 이미지의 경우 시간이 오래 걸릴 수 있으며,\n브라우저가 잠시 멈출수 있으나 잠시 기다리시면 해결 됩니다.\n\nImage analysis is starting. For large images,\nit may take some time and the browser might freeze for a moment,\nbut please wait a bit.");
+    output.textContent = "분석 중...";
+    alert("이미지 분석을 시작합니다.\n큰 이미지는 분석에 시간이 걸릴 수 있으며,\n브라우저가 잠시 멈춘 것처럼 보일 수 있습니다.\n잠시 기다려 주세요.");
     if (img.src) {
         URL.revokeObjectURL(img.src);
     }
@@ -73,11 +73,11 @@ document.getElementById("imageInput").addEventListener("change", function (e) {
             if (Object.keys(allMetaData).length > 0) {
                 processChunked(allMetaData, output);
             } else {
-                output.textContent = "No EXIF data found.";
+                output.textContent = "EXIF 데이터를 찾을 수 없습니다.";
             }
         });
     };
     img.onerror = function () {
-        output.textContent = "Failed to load image.";
+        output.textContent = "이미지를 불러오지 못했습니다.";
     };
 });
